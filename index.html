@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Beanbag Toss Scoreboard</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 40px;
+      background-color: #f4f4f4;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    .team {
+      display: inline-block;
+      margin: 0 40px;
+      padding: 20px;
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .score {
+      font-size: 48px;
+      margin: 20px 0;
+    }
+
+    button {
+      font-size: 18px;
+      padding: 10px 20px;
+      margin: 5px;
+      cursor: pointer;
+    }
+
+    #winner {
+      margin-top: 30px;
+      font-size: 24px;
+      color: green;
+    }
+
+    #reset {
+      margin-top: 40px;
+      background-color: #ff4d4d;
+      color: white;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Beanbag Toss Scoreboard</h1>
+
+  <div class="team" id="teamA">
+    <h2>Team A</h2>
+    <div class="score" id="scoreA">0</div>
+    <button onclick="changeScore('A', 1)">+1</button>
+    <button onclick="changeScore('A', -1)">-1</button>
+  </div>
+
+  <div class="team" id="teamB">
+    <h2>Team B</h2>
+    <div class="score" id="scoreB">0</div>
+    <button onclick="changeScore('B', 1)">+1</button>
+    <button onclick="changeScore('B', -1)">-1</button>
+  </div>
+
+  <div id="winner"></div>
+
+  <button id="reset" onclick="resetScores()">Reset</button>
+
+  <script>
+    let scoreA = 0;
+    let scoreB = 0;
+    const winningScore = 21;
+
+    function changeScore(team, delta) {
+      if (team === 'A') {
+        scoreA = Math.max(0, scoreA + delta);
+        document.getElementById("scoreA").textContent = scoreA;
+      } else {
+        scoreB = Math.max(0, scoreB + delta);
+        document.getElementById("scoreB").textContent = scoreB;
+      }
+      checkWinner();
+    }
+
+    function checkWinner() {
+      const winnerText = document.getElementById("winner");
+      if (scoreA >= winningScore) {
+        winnerText.textContent = "🎉 Team A Wins!";
+      } else if (scoreB >= winningScore) {
+        winnerText.textContent = "🎉 Team B Wins!";
+      } else {
+        winnerText.textContent = "";
+      }
+    }
+
+    function resetScores() {
+      scoreA = 0;
+      scoreB = 0;
+      document.getElementById("scoreA").textContent = scoreA;
+      document.getElementById("scoreB").textContent = scoreB;
+      document.getElementById("winner").textContent = "";
+    }
+  </script>
+
+</body>
+</html>
